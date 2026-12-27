@@ -8,17 +8,17 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container: alvrme/alpine-android:android-36-jdk21
+    container: cimg/android:2026.12.1
     env:
       SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
       KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Decode keystore
         run: echo $KEYSTORE_BASE64 | base64 --decode > keystore.jks
       - name: Build APK AAB
         run: ./gradlew assembleRelease bundleRelease
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           files: |
             app/build/outputs/apk/release/*.apk
