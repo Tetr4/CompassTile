@@ -1,11 +1,12 @@
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
 }
 
 android {
     namespace = "de.klimek.compass"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) { minorApiLevel = 2 }
+    }
 
     signingConfigs {
         create("release") {
@@ -19,7 +20,7 @@ android {
     defaultConfig {
         applicationId = "de.klimek.compass"
         minSdk = 26
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 9
         versionName = "1.5.0"
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -33,10 +34,6 @@ android {
         }
     }
 
-    kotlin {
-        jvmToolchain(21)
-    }
-
     dependenciesInfo {
         // Disable proprietary dependency metadata
         includeInApk = false
@@ -44,6 +41,10 @@ android {
     }
 }
 
+kotlin {
+    jvmToolchain(21)
+}
+
 dependencies {
-    implementation("androidx.appcompat:appcompat:1.7.1")
+    implementation("androidx.appcompat:appcompat:1.8.0")
 }
